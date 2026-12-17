@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>kimorgo Lemah - Analytics</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+  body{background:#f0f2f5;display:flex;justify-content:center}
+  .phone{width:100%;max-width:430px;min-height:100vh;background:#fff;padding:16px 16px 90px}
+  .profile{display:flex;align-items:center;gap:12px;padding:10px 0 18px;border-bottom:1px solid #e4e6eb}
+  .avatar-wrap{position:relative;width:44px;height:44px;flex-shrink:0}
+  .avatar{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:center;display:block}
+  .avatar-wrap::after{content:"✓";position:absolute;right:-2px;bottom:-2px;width:16px;height:16px;background:#31a24c;color:#fff;border:2px solid #fff;border-radius:50%;font-size:10px;display:flex;align-items:center;justify-content:center}
+  .profile h2{font-size:17px}
+  .profile p{font-size:13px;color:#65676b;margin-top:2px}
+  .notice{display:flex;gap:12px;padding:16px 4px;border-bottom:1px solid #e4e6eb;font-size:14px;line-height:1.4}
+  .star{color:#1877f2;font-size:26px}
+  h3{font-size:19px;margin:20px 0 12px}
+  .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .tab{border:none;background:#fff;padding:7px 14px;border-radius:20px;font-size:14px;cursor:pointer}
+  .tab.active{background:#e7f3ff;color:#1877f2;font-weight:bold}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .card{border:1px solid #e4e6eb;border-radius:12px;padding:14px}
+  .card small{color:#65676b;font-size:13px}
+  .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+  .value{font-size:18px;font-weight:bold}
+  .up{color:#31a24c;font-weight:bold;font-size:14px}
+  .content p{color:#65676b;font-size:14px}
+  .nav{position:fixed;bottom:0;width:100%;max-width:430px;background:#fff;border-top:1px solid #e4e6eb;display:flex;justify-content:space-around;align-items:center;padding:10px 0}
+  .nav button{border:none;background:none;font-size:24px;cursor:pointer;padding:6px 18px;border-radius:20px}
+  .nav .active{background:#e7f3ff}
+  .plus{background:#1877f2 !important;color:#fff;width:36px;height:36px;border-radius:50% !important;padding:0 !important}
+  .mini{width:32px;height:32px;border-radius:50%;object-fit:cover;object-position:center;display:block}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="profile">
+    <div class="avatar-wrap">
+      <img class="avatar" src="profile.jpg" alt="kimorgo Lemah">
+    </div>
+    <div>
+      <h2>kimorgo Lemah &gt;</h2>
+      <p>Set up your activity</p>
+    </div>
+  </div>
+
+  <div class="notice">
+    <div class="star">★</div>
+    <p>You can focus on priorities and get personalized guidance in the Creator Studio app.</p>
+  </div>
+
+  <h3>Analytics &gt;</h3>
+  <div class="tabs">
+    <button class="tab active" onclick="setTab(this)">30 days</button>
+    <button class="tab" onclick="setTab(this)">7 days</button>
+    <button class="tab" onclick="setTab(this)">Today</button>
+  </div>
+
+  <div class="grid" id="stats"></div>
+
+  <div class="content">
+    <h3>Content &gt;</h3>
+    <p>Latest post</p>
+  </div>
+</div>
+
+<nav class="nav">
+  <button>⌂</button>
+  <button class="active">📊</button>
+  <button class="plus">+</button>
+  <button>🔔</button>
+  <button><img class="mini" src="profile.jpg" alt="profile"></button>
+</nav>
+
+<script>
+const data = [
+  {label:"Views", value:"27M", change:"↑ 156%"},
+  {label:"Approximate earnings", value:"$1,890.98", change:"↑ 209%"},
+  {label:"Engagement", value:"3.4M", change:"↑ 93%"},
+  {label:"Follows", value:"50,851", change:"↑ 33%"}
+];
+document.getElementById("stats").innerHTML = data.map(item => `
+  <div class="card">
+    <small>${item.label}</small>
+    <div class="row"><span class="value">${item.value}</span><span class="up">${item.change}</span></div>
+  </div>`).join("");
+
+function setTab(btn){
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+}
+</script>
+</body>
+</html>
